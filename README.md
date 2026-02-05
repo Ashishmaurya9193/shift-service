@@ -1,22 +1,22 @@
 # GigShift – Shift Service
 
-This service handles all **shift-related** operations for the GigShift platform:
+```This service handles all **shift-related** operations for the GigShift platform:
 
-- Shift Catalog – employers create/list/update/cancel shifts.[file:1]
+- Shift Catalog – employers create/list/update/cancel shifts.
 - Shift Selection – workers apply to open shifts.
-- Assignment – employers confirm one worker for a shift and mark it ASSIGNED.[file:1]
+- Assignment – employers confirm one worker for a shift and mark it ASSIGNED.
 
 It is a Spring Boot (Maven) application using **MySQL** as its database.
-
+```
 ---
 
 ## 1. Prerequisites
-
+```
 - Java: **JDK 17+**
 - Maven: **3.8+**
 - MySQL running locally
 - (Optional) Postman or curl for API testing
-
+```
 ---
 
 ## 2. Database Setup
@@ -156,9 +156,8 @@ Body
 json
 {
   "title": "Evening Barista",
-  "latitude": 49.2827,
-  "longitude": -123.1207,
   "address": "123 Robson St, Vancouver, BC",
+  "positionAvailable": "2",
   "durationHours": 4,
   "requiredSkills": "BARISTA,CUSTOMERSERVICE",
   "payRate": 20.50,
@@ -172,9 +171,8 @@ json
   "shiftId": "b9e0f9fa-9b0e-4f37-8f41-123456789abc",
   "employerId": "employer-1",
   "title": "Evening Barista",
-  "latitude": 49.2827,
-  "longitude": -123.1207,
   "address": "123 Robson St, Vancouver, BC",
+  "positionAvailable": "2",
   "durationHours": 4,
   "requiredSkills": "BARISTA,CUSTOMERSERVICE",
   "payRate": 20.5,
@@ -203,7 +201,7 @@ Request
 Method: POST
 
 URL: http://localhost:8081/api/v1/shifts/{shiftId}/select
-Replace {shiftId} with the shiftId from 7.1.
+Replace {shiftId} with the shiftId
 
 Headers
 
@@ -346,5 +344,5 @@ Optionally fetch assignment.
 
 This gives you an end‑to‑end flow:
 
-Employer posts shift → Worker applies → Employer picks worker → Shift becomes ASSIGNED.[file:1]
+Employer posts shift → Worker applies → Employer picks worker → Shift becomes ASSIGNED.
 
