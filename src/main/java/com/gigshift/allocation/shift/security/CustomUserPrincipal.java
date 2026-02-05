@@ -1,4 +1,4 @@
-package com.gigshift.allocation.shiftcatalog.security;
+package com.gigshift.allocation.shift.security;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

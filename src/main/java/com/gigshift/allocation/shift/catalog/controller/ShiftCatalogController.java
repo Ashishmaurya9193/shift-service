@@ -1,10 +1,10 @@
-package com.gigshift.allocation.shiftcatalog.controller;
+package com.gigshift.allocation.shift.catalog.controller;
 
-import com.gigshift.allocation.shiftcatalog.dto.CreateShiftRequest;
-import com.gigshift.allocation.shiftcatalog.dto.ShiftResponse;
-import com.gigshift.allocation.shiftcatalog.dto.UpdateShiftRequest;
-import com.gigshift.allocation.shiftcatalog.service.ShiftCatalogService;
-import com.gigshift.allocation.shiftcatalog.security.CustomUserPrincipal;
+import com.gigshift.allocation.shift.catalog.dto.CreateShiftRequest;
+import com.gigshift.allocation.shift.catalog.dto.ShiftResponse;
+import com.gigshift.allocation.shift.catalog.dto.UpdateShiftRequest;
+import com.gigshift.allocation.shift.catalog.service.ShiftCatalogService;
+import com.gigshift.allocation.shift.security.CustomUserPrincipal;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

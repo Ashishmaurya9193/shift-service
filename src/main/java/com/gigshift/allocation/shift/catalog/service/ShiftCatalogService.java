@@ -1,12 +1,12 @@
-package com.gigshift.allocation.shiftcatalog.service;
+package com.gigshift.allocation.shift.catalog.service;
 
-import com.gigshift.allocation.shiftcatalog.dto.CreateShiftRequest;
-import com.gigshift.allocation.shiftcatalog.dto.ShiftResponse;
-import com.gigshift.allocation.shiftcatalog.dto.UpdateShiftRequest;
-import com.gigshift.allocation.shiftcatalog.event.ShiftEventPublisher;
-import com.gigshift.allocation.shiftcatalog.model.Shift;
-import com.gigshift.allocation.shiftcatalog.model.ShiftStatus;
-import com.gigshift.allocation.shiftcatalog.repository.ShiftRepository;
+import com.gigshift.allocation.shift.catalog.dto.CreateShiftRequest;
+import com.gigshift.allocation.shift.catalog.dto.ShiftResponse;
+import com.gigshift.allocation.shift.catalog.dto.UpdateShiftRequest;
+import com.gigshift.allocation.shift.catalog.event.ShiftEventPublisher;
+import com.gigshift.allocation.shift.catalog.model.Shift;
+import com.gigshift.allocation.shift.catalog.model.ShiftStatus;
+import com.gigshift.allocation.shift.catalog.repository.ShiftRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

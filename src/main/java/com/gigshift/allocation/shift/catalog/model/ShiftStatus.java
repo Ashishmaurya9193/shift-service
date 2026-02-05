@@ -1,4 +1,4 @@
-package com.gigshift.allocation.shiftcatalog.model;
+package com.gigshift.allocation.shift.catalog.model;
 
 public enum ShiftStatus {
     OPEN,

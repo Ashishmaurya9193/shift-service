@@ -1,4 +1,4 @@
-package com.gigshift.allocation.shiftcatalog.dto;
+package com.gigshift.allocation.shift.catalog.dto;
 
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
@@ -10,31 +10,26 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class CreateShiftRequest {
+public class UpdateShiftRequest {
 
-    @NotBlank
+    @Size(min = 1)
     private String title;
 
-    @NotBlank
+    @Size(min = 1)
     private String address;
 
-    @NotNull
     @DecimalMin("0.0")
     private Double positionAvailable;
 
-    @NotNull
     @Min(1)
     private Integer durationHours;
 
-    @NotBlank
+    @Size(min = 1)
     private String requiredSkills;
 
-    @NotNull
     @DecimalMin("0.0")
     private BigDecimal payRate;
 
-    @NotNull
     private Instant startTime;
-
     private String description;
 }

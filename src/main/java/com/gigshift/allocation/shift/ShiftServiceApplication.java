@@ -1,9 +1,12 @@
-package com.gigshift.allocation.shiftcatalog;
+package com.gigshift.allocation.shift;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {
+        "com.gigshift.allocation.shift",
+        "com.gigshift.allocation.shiftcatalog"
+})
 public class ShiftServiceApplication {
 
 	public static void main(String[] args) {

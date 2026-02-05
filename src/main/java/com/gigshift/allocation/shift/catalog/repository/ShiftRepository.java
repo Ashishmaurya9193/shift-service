@@ -1,6 +1,6 @@
-package com.gigshift.allocation.shiftcatalog.repository;
+package com.gigshift.allocation.shift.catalog.repository;
 
-import com.gigshift.allocation.shiftcatalog.model.Shift;
+import com.gigshift.allocation.shift.catalog.model.Shift;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
