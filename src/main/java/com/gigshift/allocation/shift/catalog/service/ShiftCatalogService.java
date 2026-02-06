@@ -7,6 +7,7 @@ import com.gigshift.allocation.shift.catalog.event.ShiftEventPublisher;
 import com.gigshift.allocation.shift.catalog.model.Shift;
 import com.gigshift.allocation.shift.catalog.model.ShiftStatus;
 import com.gigshift.allocation.shift.catalog.repository.ShiftRepository;
+import com.gigshift.allocation.shift.search.service.ShiftSearchIndexer;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -18,11 +19,14 @@ public class ShiftCatalogService {
 
     private final ShiftRepository shiftRepository;
     private final ShiftEventPublisher shiftEventPublisher;
+    private final ShiftSearchIndexer shiftSearchIndexer;
 
     public ShiftCatalogService(ShiftRepository shiftRepository,
-                               ShiftEventPublisher shiftEventPublisher) {
+                               ShiftEventPublisher shiftEventPublisher,
+                               ShiftSearchIndexer shiftSearchIndexer) {
         this.shiftRepository = shiftRepository;
         this.shiftEventPublisher = shiftEventPublisher;
+        this.shiftSearchIndexer = shiftSearchIndexer;
     }
 
     public ShiftResponse createShift(String employerId, CreateShiftRequest req) {
@@ -40,6 +44,7 @@ public class ShiftCatalogService {
 
         Shift saved = shiftRepository.save(shift);
         shiftEventPublisher.publishShiftCreated(saved);
+        shiftSearchIndexer.indexShift(saved);
         return toResponse(saved);
     }
 
@@ -76,6 +81,7 @@ public class ShiftCatalogService {
 
         Shift saved = shiftRepository.save(shift);
         shiftEventPublisher.publishShiftUpdated(saved);
+        shiftSearchIndexer.indexShift(saved);
         return toResponse(saved);
     }
 
@@ -94,6 +100,7 @@ public class ShiftCatalogService {
         shift.setStatus(ShiftStatus.CANCELLED);
         Shift saved = shiftRepository.save(shift);
         shiftEventPublisher.publishShiftUpdated(saved);
+        shiftSearchIndexer.indexShift(saved);
     }
 
     private ShiftResponse toResponse(Shift s) {

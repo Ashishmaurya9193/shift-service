@@ -32,21 +32,4 @@ public class ShiftSelection {
     public void prePersist() {
         this.createdAt = Instant.now();
     }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getShiftId() {
-        return shiftId;
-    }
-
-    public String getWorkerId() {
-        return workerId;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
 }
-

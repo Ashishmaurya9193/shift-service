@@ -1,9 +1,14 @@
 package com.gigshift.allocation.shift.assignment.dto;
 
 import com.gigshift.allocation.shift.assignment.model.AssignmentStatus;
-
 import java.time.Instant;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+@Getter
+@Setter
+@NoArgsConstructor
 public class AssignmentResponse {
 
     private String assignmentId;
@@ -13,6 +18,11 @@ public class AssignmentResponse {
     private AssignmentStatus status;
     private Instant assignedAt;
 
+    private Instant checkInAt;
+    private Instant checkOutAt;
+    private Long actualDurationMinutes;
+    private Double actualHoursDecimal;
+
     public AssignmentResponse(String assignmentId, String shiftId, String workerId,
                               String employerId, AssignmentStatus status, Instant assignedAt) {
         this.assignmentId = assignmentId;
@@ -21,29 +31,5 @@ public class AssignmentResponse {
         this.employerId = employerId;
         this.status = status;
         this.assignedAt = assignedAt;
-    }
-
-    public String getAssignmentId() {
-        return assignmentId;
-    }
-
-    public String getShiftId() {
-        return shiftId;
-    }
-
-    public String getWorkerId() {
-        return workerId;
-    }
-
-    public String getEmployerId() {
-        return employerId;
-    }
-
-    public AssignmentStatus getStatus() {
-        return status;
-    }
-
-    public Instant getAssignedAt() {
-        return assignedAt;
     }
 }

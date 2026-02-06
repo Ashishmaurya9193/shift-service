@@ -14,6 +14,10 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.Instant;
+
 @Service
 public class AssignmentService {
 
@@ -59,6 +63,61 @@ public class AssignmentService {
         return toResponse(saved);
     }
 
+    @Transactional
+    public AssignmentResponse checkIn(String assignmentId, String workerId) {
+        Assignment assignment = assignmentRepository
+                .findByAssignmentIdAndWorkerId(assignmentId, workerId)
+                .orElseThrow(() -> new EntityNotFoundException("Assignment not found for worker"));
+
+        if (assignment.getStatus() != AssignmentStatus.CONFIRMED) {
+            throw new IllegalStateException("Only CONFIRMED assignments can be checked in");
+        }
+
+        assignment.setCheckInAt(Instant.now());
+        assignment.setStatus(AssignmentStatus.INPROGRESS);
+
+        Assignment saved = assignmentRepository.save(assignment);
+        return toResponse(saved);
+    }
+
+    @Transactional
+    public AssignmentResponse checkOut(String assignmentId, String workerId) {
+        Assignment assignment = assignmentRepository
+                .findByAssignmentIdAndWorkerId(assignmentId, workerId)
+                .orElseThrow(() -> new EntityNotFoundException("Assignment not found for worker"));
+
+        if (assignment.getStatus() != AssignmentStatus.INPROGRESS) {
+            throw new IllegalStateException("Only INPROGRESS assignments can be checked out");
+        }
+        if (assignment.getCheckInAt() == null) {
+            throw new IllegalStateException("Cannot check-out without check-in");
+        }
+
+        assignment.setCheckOutAt(Instant.now());
+        assignment.updateDuration();
+        assignment.setStatus(AssignmentStatus.COMPLETED_PENDING_APPROVAL);
+
+        Assignment saved = assignmentRepository.save(assignment);
+        return toResponse(saved);
+    }
+
+    @Transactional
+    public AssignmentResponse approveCompletion(String assignmentId, String employerId) {
+        Assignment assignment = assignmentRepository.findById(assignmentId)
+                .orElseThrow(() -> new EntityNotFoundException("Assignment not found"));
+
+        if (!assignment.getEmployerId().equals(employerId)) {
+            throw new AccessDeniedException("Not owner of this assignment");
+        }
+        if (assignment.getStatus() != AssignmentStatus.COMPLETED_PENDING_APPROVAL) {
+            throw new IllegalStateException("Assignment is not pending approval");
+        }
+
+        assignment.setStatus(AssignmentStatus.COMPLETED);
+        Assignment saved = assignmentRepository.save(assignment);
+        return toResponse(saved);
+    }
+
     public AssignmentResponse getAssignment(String assignmentId) {
         Assignment a = assignmentRepository.findById(assignmentId)
                 .orElseThrow(() -> new EntityNotFoundException("Assignment not found"));
@@ -66,13 +125,27 @@ public class AssignmentService {
     }
 
     private AssignmentResponse toResponse(Assignment a) {
-        return new AssignmentResponse(
-                a.getAssignmentId(),
-                a.getShiftId(),
-                a.getWorkerId(),
-                a.getEmployerId(),
-                a.getStatus(),
-                a.getAssignedAt()
-        );
+        AssignmentResponse res = new AssignmentResponse();
+        res.setAssignmentId(a.getAssignmentId());
+        res.setShiftId(a.getShiftId());
+        res.setWorkerId(a.getWorkerId());
+        res.setEmployerId(a.getEmployerId());
+        res.setStatus(a.getStatus());
+        res.setAssignedAt(a.getAssignedAt());
+
+        res.setCheckInAt(a.getCheckInAt());
+        res.setCheckOutAt(a.getCheckOutAt());
+        res.setActualDurationMinutes(a.getActualDurationMinutes());
+
+        if (a.getActualDurationMinutes() != null) {
+            res.setActualHoursDecimal(
+                    BigDecimal.valueOf(a.getActualDurationMinutes())
+                            .divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP)
+                            .doubleValue()
+            );
+        }
+
+        return res;
     }
+
 }
